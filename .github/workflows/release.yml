@@ -72,4 +72,5 @@ jobs:
             src-tauri/target/release/widgnot 2.4 beta.exe
           generate_release_notes: true
           draft: false
-          prerelease: ${{ contains(github.ref, 'beta') }}
+          prerelease: false
+          make_latest: true
