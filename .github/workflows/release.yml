@@ -54,6 +54,11 @@ jobs:
       - name: Build Tauri Bundles
         run: ${{ matrix.build_cmd }}
 
+      - name: Stage Named Portable Binary (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        run: Copy-Item "src-tauri/target/release/widgnot.exe" -Destination "src-tauri/target/release/widgnot 2.4 beta.exe" -Force
+
       - name: Publish to GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
@@ -64,7 +69,7 @@ jobs:
             src-tauri/target/**/bundle/msi/*.msi
             src-tauri/target/**/bundle/deb/*.deb
             src-tauri/target/**/bundle/appimage/*.AppImage
-            src-tauri/target/release/widgnot.exe
+            src-tauri/target/release/widgnot 2.4 beta.exe
           generate_release_notes: true
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(github.ref, 'beta') }}

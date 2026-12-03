@@ -109,8 +109,19 @@ public class WinThumbHelper {
                     $timeline = $s.GetTimelineProperties()
                 } catch {}
 
-                $pos = if ($timeline) { [int]$timeline.Position.TotalSeconds } else { 0 }
                 $dur = if ($timeline -and $timeline.EndTime.TotalSeconds -gt 0) { [int]$timeline.EndTime.TotalSeconds } else { 180 }
+                $pos = 0.0
+                if ($timeline) {
+                    $pos = $timeline.Position.TotalSeconds
+                    if ($status -eq "Playing" -and $timeline.LastUpdatedTime.Year -gt 2000) {
+                        $elapsed = ([DateTimeOffset]::UtcNow - $timeline.LastUpdatedTime).TotalSeconds
+                        if ($elapsed -gt 0 -and $elapsed -lt 3600) {
+                            $pos += $elapsed
+                        }
+                    }
+                    if ($dur -gt 0 -and $pos -gt $dur) { $pos = $dur }
+                    $pos = [math]::Round($pos, 2)
+                }
                 $isSpot = ($app -match 'spotify')
 
                 $thumbUrl = ""

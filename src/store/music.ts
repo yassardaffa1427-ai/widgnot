@@ -36,6 +36,8 @@ interface MusicState {
   btBatteryL: number | null;
   deviceType: 'speaker' | 'airpods';
   isOSMedia?: boolean;
+  viewMode: 'player' | 'lyrics';
+  setViewMode: (mode: 'player' | 'lyrics') => void;
   setGradient: (g: string) => void;
   addFiles: (files: FileList | File[]) => void;
   toggle: () => void;
@@ -215,13 +217,17 @@ export const useMusic = create<MusicState>((set, get) => {
       const t = s.tracks[s.index];
       if (!t) return;
       const max = t.duration || 180;
-      const next = s.current + 1;
+      const next = s.current + 0.25;
       if (next >= max) {
-        get().next();
+        if (s.isOSMedia) {
+          set({ current: max });
+        } else {
+          get().next();
+        }
       } else {
         set({ current: next });
       }
-    }, 1000);
+    }, 250);
   };
 
   const stopTicker = () => {
@@ -287,7 +293,9 @@ export const useMusic = create<MusicState>((set, get) => {
     btBatteryR: null,
     btBatteryL: null,
     deviceType: 'airpods',
+    viewMode: 'player',
 
+    setViewMode: (viewMode: 'player' | 'lyrics') => set({ viewMode }),
     setGradient: (gradient: string) => set({ gradient }),
 
     connectSource: (src: 'spotify' | 'youtube') => {
@@ -479,6 +487,15 @@ export const useMusic = create<MusicState>((set, get) => {
             : 'linear-gradient(135deg, #ff2a85 0%, #7b1fa2 50%, #1e1035 100%)',
         };
 
+        const prevCurrent = get().current;
+        const incomingPos = payload.position !== undefined && payload.position >= 0 ? payload.position : undefined;
+        let nextCurrent = isSameTrack ? prevCurrent : 0;
+        if (incomingPos !== undefined) {
+          if (!isSameTrack || !payload.playing || Math.abs(incomingPos - prevCurrent) > 1.25) {
+            nextCurrent = incomingPos;
+          }
+        }
+
         set({
           hasActiveMedia: true,
           isOSMedia: true,
@@ -486,7 +503,7 @@ export const useMusic = create<MusicState>((set, get) => {
           tracks: [osTrack],
           index: 0,
           playing: Boolean(payload.playing),
-          current: payload.position !== undefined && payload.position > 0 ? payload.position : (isSameTrack ? get().current : 0),
+          current: nextCurrent,
           duration: payload.duration || 180,
         });
 

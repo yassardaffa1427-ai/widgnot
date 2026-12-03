@@ -1,5 +1,15 @@
 # Changelog
 
+## [v2.4-beta] — 2026-12-03
+
+### ✨ Fitur Baru
+- **Synced Lyrics (Lirik Tersinkron Realtime) pada Play Music:**
+  - Mendukung lirik tersinkron otomatis dari **LRCLIB** untuk musik yang diputar di **Spotify**, **YouTube Music**, browser, maupun media player lainnya (`src/lib/lyrics.ts`).
+  - Menambahkan **segmented mode switcher** (`Headphones` | `Lyrics`) sesuai desain Figma `5:2927`, `244:2743`, dan `5:2933` (tombol lirik nonaktif sebelum ada musik yang diputar).
+  - Tampilan lirik dengan header mini cover (`36×36`, klik untuk play/pause), durasi berjalan, *fade mask* halus atas-bawah, teks aktif `19px` bold yang *auto-tracking* konsisten di tengah viewport, serta otomatis kembali ke baris aktif setelah 2 detik berhenti scroll manual.
+- **Akurasi Posisi Waktu Windows SMTC:**
+  - Menyempurnakan `src-tauri/scripts/get-media.ps1` (kompensasi `LastUpdatedTime`) dan memperhalus ticker `useMusic` menjadi `250ms` agar sorotan lirik selalu tepat mengikuti vokal lagu.
+
 ## [v2.3.0] — 2026-11-22
 
 ### 🛠 Masalah yang Diselesaikan (*Solved*)

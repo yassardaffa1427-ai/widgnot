@@ -238,3 +238,33 @@ export const Key = ({ size = 18, ...p }: P) => (
   </svg>
 );
 
+export const Headphones = ({ size = 22, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M12 3C7.03 3 3 7.03 3 12v4.5A3.5 3.5 0 0 0 6.5 20h.75A1.75 1.75 0 0 0 9 18.25v-4.5A1.75 1.75 0 0 0 7.25 12H5.05A7 7 0 0 1 18.95 12h-2.2A1.75 1.75 0 0 0 15 13.75v4.5A1.75 1.75 0 0 0 16.75 20h.75A3.5 3.5 0 0 0 21 16.5V12c0-4.97-4.03-9-9-9Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+export const LyricsScreen = ({ size = 22, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M5.5 4h13A3.5 3.5 0 0 1 22 7.5v6A3.5 3.5 0 0 1 18.5 17H13v2h2.5a1 1 0 1 1 0 2h-7a1 1 0 1 1 0-2H11v-2H5.5A3.5 3.5 0 0 1 2 13.5v-6A3.5 3.5 0 0 1 5.5 4Zm7.5 3.1a.9.9 0 0 0-1.15.86v3.78a2.15 2.15 0 1 0 1.4 2.01V9.62l2.1-.62a.9.9 0 0 0-.5-1.73l-1.85-.17Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+export const MusicNoteBold = ({ size = 24, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path
+      d="M19.5 3.25a1.5 1.5 0 0 0-1.87-.17l-8.5 2.5A1.5 1.5 0 0 0 8 7.02v8.28a3.25 3.25 0 1 0 2 3v-7.72l7.5-2.2v4.92a3.25 3.25 0 1 0 2 3V4.5a1.5 1.5 0 0 0 0-1.25Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+
