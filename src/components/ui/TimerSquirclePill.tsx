@@ -1,5 +1,6 @@
 import { fmtMMSS } from '@/lib/date';
 import type { TimerMode } from '@/store/timer';
+import { useSettings } from '@/store/settings';
 
 interface Props {
   remaining: number;
@@ -14,6 +15,7 @@ interface Props {
  * - Break (Blue: #0091ff) / Focus (Red: #fe2d28).
  */
 export function TimerSquirclePill({ remaining, total, mode }: Props) {
+  const isLight = useSettings((s) => s.theme === 'light');
   const isBreak = mode === 'break';
   const progress = total > 0 ? Math.max(0, Math.min(1, remaining / total)) : 0;
 
@@ -31,14 +33,14 @@ export function TimerSquirclePill({ remaining, total, mode }: Props) {
         width: 84,
         height: 84,
         borderRadius: 24,
-        backgroundColor: '#1b1b1b',
+        backgroundColor: isLight ? '#ffffff' : '#1b1b1b',
         display: 'grid',
         placeItems: 'center',
         overflow: 'hidden',
         userSelect: 'none',
         boxShadow: isBreak
-          ? '0 0 20px rgba(0, 145, 255, 0.35)'
-          : '0 0 20px rgba(254, 45, 40, 0.35)',
+          ? (isLight ? '0 4px 16px rgba(0, 136, 255, 0.28)' : '0 0 20px rgba(0, 145, 255, 0.35)')
+          : (isLight ? '0 4px 16px rgba(255, 33, 33, 0.28)' : '0 0 20px rgba(254, 45, 40, 0.35)'),
       }}
     >
       {/* SVG Container for Squircle Countdown */}
@@ -64,8 +66,8 @@ export function TimerSquirclePill({ remaining, total, mode }: Props) {
           </linearGradient>
         </defs>
 
-        {/* Deep Dark Base */}
-        <rect width="84" height="84" fill="#141416" rx="24" />
+        {/* Base color (White in Light Mode, Deep Dark in Dark Mode) */}
+        <rect width="84" height="84" fill={isLight ? '#ffffff' : '#141416'} rx="24" />
 
         {/* Squircle Countdown Progress Ring */}
         <g
@@ -83,7 +85,7 @@ export function TimerSquirclePill({ remaining, total, mode }: Props) {
             rx="19.5"
             ry="19.5"
             fill="none"
-            stroke="rgba(255, 255, 255, 0.08)"
+            stroke={isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)'}
             strokeWidth="10"
           />
 
@@ -96,7 +98,7 @@ export function TimerSquirclePill({ remaining, total, mode }: Props) {
             rx="19.5"
             ry="19.5"
             fill="none"
-            stroke={`url(#${gradStrokeId})`}
+            stroke={isLight ? (isBreak ? '#0088ff' : '#ff2121') : `url(#${gradStrokeId})`}
             strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray={perimeter}
@@ -113,11 +115,11 @@ export function TimerSquirclePill({ remaining, total, mode }: Props) {
           zIndex: 3,
           fontSize: 18,
           fontWeight: 700,
-          color: '#ffffff',
+          color: isLight ? '#000000' : '#ffffff',
           letterSpacing: '-0.02em',
           fontVariantNumeric: 'tabular-nums',
           fontFamily: 'var(--font), sans-serif',
-          textShadow: '0 2px 10px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.7)',
+          textShadow: isLight ? 'none' : '0 2px 10px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.7)',
         }}
       >
         {fmtMMSS(remaining)}

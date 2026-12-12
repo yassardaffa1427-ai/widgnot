@@ -100,13 +100,47 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px 14px;
-  height: 44px;
+  padding: 10px 20px 14px;
+  height: 54px;
   flex: none;
   border-top: 0.5px solid var(--separator);
 }
-.pager__dots { display: flex; align-items: center; gap: 3px; }
+.pager__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+}
+.pager__dots { display: flex; align-items: center; gap: 3px; padding: 6px 10px; }
 .pager__dot { height: 5px; border-radius: 10px; display: block; }
+.pager__icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.pager__icon {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.18s ease;
+}
+.pager__icon:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+.pager__icon--active {
+  color: var(--label);
+}
+.pager__icon--active:hover {
+  color: var(--label);
+}
+.pager__icon--settings {
+  color: rgba(255, 255, 255, 0.5);
+}
 
 /* ---------- common (Apple HIG Controls & Typography) ---------- */
 .w-title { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; text-align: left; color: var(--label); }
@@ -667,4 +701,179 @@
 @media (prefers-reduced-motion: reduce) {
   .bt--pulse { animation: none; }
   * { transition-duration: .01ms !important; }
+}
+
+/* ---------- Light Mode Island & Widget Adaptations (Figma 276:3361, 281:9395) ---------- */
+:root[data-theme="light"] .navbar {
+  border-bottom: 0.8px solid #e7e7e7;
+}
+:root[data-theme="light"] .navbar__center span {
+  color: #5c5c62;
+}
+:root[data-theme="light"] .navbar__center b {
+  color: #bfbfbf;
+}
+:root[data-theme="light"] .icon-btn:hover {
+  background: rgba(38, 38, 38, 0.08);
+}
+:root[data-theme="light"] .icon-btn:active {
+  background: rgba(38, 38, 38, 0.14);
+}
+:root[data-theme="light"] .pager__icon {
+  color: rgba(38, 38, 38, 0.45);
+}
+:root[data-theme="light"] .pager__icon:hover {
+  color: rgba(38, 38, 38, 0.8);
+}
+:root[data-theme="light"] .pager__icon--active,
+:root[data-theme="light"] .pager__icon--active:hover {
+  color: var(--label);
+}
+:root[data-theme="light"] .music-seg {
+  background: #e5e5e5;
+  border-color: #dddddd;
+}
+:root[data-theme="light"] .music-seg__pill {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+:root[data-theme="light"] .music-lyrics__line {
+  color: rgba(38, 38, 38, 0.45);
+}
+:root[data-theme="light"] .music-lyrics__line--active {
+  color: var(--label);
+}
+:root[data-theme="light"] .music-lyrics__line--past {
+  color: rgba(38, 38, 38, 0.3);
+}
+:root[data-theme="light"] .range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #262626 var(--p, 0%), #dedee2 var(--p, 0%));
+}
+:root[data-theme="light"] .range::-webkit-slider-thumb {
+  background: #262626;
+}
+:root[data-theme="light"] .music__meta b,
+:root[data-theme="light"] .music__ctrl .icon-btn {
+  color: var(--label) !important;
+}
+:root[data-theme="light"] .music__meta span {
+  color: var(--secondary-label) !important;
+}
+
+/* ---------- Timer New Play Pill & Preset Dropdown (Figma 281:9696 / 281:9855 / 281:9760) ---------- */
+.timer__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timer__play-pill {
+  width: 60px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+.timer__play-pill:hover { filter: brightness(1.08); }
+.timer__play-pill:active { transform: scale(0.95); }
+
+.timer-dd {
+  position: relative;
+}
+.timer-dd__trigger {
+  height: 32px;
+  padding: 0 12px 0 14px;
+  border-radius: 999px;
+  background: var(--fill);
+  border: 0.5px solid var(--separator);
+  color: var(--label);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 150px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.timer-dd__trigger:hover {
+  background: var(--fill-hover);
+}
+:root[data-theme="light"] .timer-dd__trigger {
+  background: #ececef;
+  border-color: #dcdce0;
+  color: #5c5c62;
+}
+.timer-dd__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timer-dd__menu {
+  position: fixed;
+  z-index: 120;
+  margin-top: 6px;
+  min-width: 178px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--settings-card);
+  border: 1px solid var(--settings-card-border);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: auto;
+}
+.timer-dd__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--label);
+  text-align: left;
+  transition: background 0.14s ease;
+}
+.timer-dd__item:hover {
+  background: var(--fill-hover);
+}
+.timer-dd__item--active {
+  background: var(--fill);
+  font-weight: 600;
+}
+.timer-dd__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.timer-dd__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timer-dd__meta {
+  font-size: 11px;
+  color: var(--secondary-label);
+  font-variant-numeric: tabular-nums;
+}
+.timer-dd__sep {
+  height: 1px;
+  background: var(--separator);
+  margin: 3px 6px;
+}
+.timer-dd__manage {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--system-blue);
+  text-align: left;
+}
+.timer-dd__manage:hover {
+  background: var(--fill-hover);
 }

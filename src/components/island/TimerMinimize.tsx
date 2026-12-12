@@ -1,6 +1,7 @@
 import type { DragControls } from 'motion/react';
 import { useTimer } from '@/store/timer';
 import { useUI } from '@/store/ui';
+import { useSettings } from '@/store/settings';
 import { useNow } from '@/lib/hooks';
 import { fmtNavTime, fmtMMSS } from '@/lib/date';
 import { BatteryRing } from '../ui/BatteryRing';
@@ -20,10 +21,11 @@ interface Props {
 export function TimerMinimize({ controls, onDragBegin }: Props) {
   const timer = useTimer();
   const { setTimerMinimized, setOpen } = useUI();
+  const isLight = useSettings((s) => s.theme === 'light');
   const now = useNow();
 
   const isBreak = timer.mode === 'break';
-  const accentColor = isBreak ? '#0091ff' : '#fe2d28';
+  const accentColor = isBreak ? (isLight ? '#0088ff' : '#0091ff') : (isLight ? '#ff2121' : '#fe2d28');
 
   const handleCardClick = () => {
     setTimerMinimized(false);
@@ -69,7 +71,7 @@ export function TimerMinimize({ controls, onDragBegin }: Props) {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <BatteryRing />
-          <b style={{ fontSize: 14, fontWeight: 700, color: '#ffffff', letterSpacing: '-0.01em' }}>
+          <b style={{ fontSize: 14, fontWeight: 700, color: isLight ? '#5c5c62' : '#ffffff', letterSpacing: '-0.01em' }}>
             {fmtNavTime(now)}
           </b>
         </div>
@@ -95,7 +97,7 @@ export function TimerMinimize({ controls, onDragBegin }: Props) {
         <span
           style={{
             fontSize: 12,
-            color: 'rgba(255, 255, 255, 0.35)',
+            color: isLight ? '#5c5c62' : 'rgba(255, 255, 255, 0.35)',
             fontWeight: 400,
             lineHeight: 'normal',
           }}
@@ -116,7 +118,7 @@ export function TimerMinimize({ controls, onDragBegin }: Props) {
             style={{
               fontSize: 42,
               fontWeight: 700,
-              color: '#ffffff',
+              color: isLight ? '#000000' : '#ffffff',
               letterSpacing: '-0.02em',
               fontVariantNumeric: 'tabular-nums',
               lineHeight: 1,

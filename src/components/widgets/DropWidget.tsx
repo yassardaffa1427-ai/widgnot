@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useDrop, copyDropItemToClipboard, setupImageDragOut, type DropItem } from '@/store/drop';
 import { useUI } from '@/store/ui';
+import { useSettings } from '@/store/settings';
 import { contentSpring } from '@/lib/motion';
 import { TrayArrowDown, DiagonalResize, DiagonalCollapse, Check, Trash } from '../ui/Icons';
 
 export function DropWidget() {
   const { items, selectedId, compact, addItem, removeItem, selectItem, toggleCompact } = useDrop();
   const { open, page, setDropCompact } = useUI();
+  const isLight = useSettings((s) => s.theme === 'light');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -255,7 +257,7 @@ export function DropWidget() {
           style={{
             fontSize: 20,
             fontWeight: 700,
-            color: '#ffffff',
+            color: isLight ? '#000000' : '#ffffff',
             letterSpacing: '-0.02em',
           }}
         >
@@ -271,7 +273,7 @@ export function DropWidget() {
             width: 30,
             height: 30,
             borderRadius: 8,
-            backgroundColor: 'rgba(255, 255, 255, 0.08)',
+            backgroundColor: isLight ? '#3d3d3d' : 'rgba(255, 255, 255, 0.08)',
             color: '#ffffff',
             display: 'grid',
             placeItems: 'center',
@@ -298,11 +300,15 @@ export function DropWidget() {
               minHeight: compact ? 72 : 240,
               border: isDragOver
                 ? '2px dashed #0088ff'
-                : '1.5px dashed rgba(255, 255, 255, 0.16)',
+                : isLight
+                  ? '1.5px dashed rgba(108, 108, 108, 0.16)'
+                  : '1.5px dashed rgba(255, 255, 255, 0.16)',
               borderRadius: compact ? 16 : 20,
               backgroundColor: isDragOver
                 ? 'rgba(0, 136, 255, 0.08)'
-                : 'rgba(255, 255, 255, 0.02)',
+                : isLight
+                  ? 'rgba(0, 0, 0, 0.02)'
+                  : 'rgba(255, 255, 255, 0.02)',
               display: 'flex',
               flexDirection: compact ? 'row' : 'column',
               alignItems: 'center',
@@ -319,10 +325,10 @@ export function DropWidget() {
                 width: compact ? 36 : 48,
                 height: compact ? 36 : 48,
                 borderRadius: '50%',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backgroundColor: isLight ? '#1b1b1b' : 'rgba(255, 255, 255, 0.05)',
                 display: 'grid',
                 placeItems: 'center',
-                color: isDragOver ? '#0088ff' : 'rgba(255, 255, 255, 0.7)',
+                color: isDragOver ? '#0088ff' : isLight ? '#ffffff' : 'rgba(255, 255, 255, 0.7)',
                 transition: 'color 0.2s',
                 flexShrink: 0,
               }}
@@ -334,7 +340,7 @@ export function DropWidget() {
               style={{
                 fontSize: compact ? 12 : 13,
                 fontWeight: 400,
-                color: isDragOver ? '#0088ff' : 'rgba(255, 255, 255, 0.45)',
+                color: isDragOver ? '#0088ff' : isLight ? 'rgba(0, 0, 0, 0.45)' : 'rgba(255, 255, 255, 0.45)',
                 textAlign: 'center',
                 transition: 'color 0.2s',
               }}

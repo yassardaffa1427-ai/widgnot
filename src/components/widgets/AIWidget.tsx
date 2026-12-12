@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useAI } from '@/store/ai';
 import { useUI } from '@/store/ui';
 import { useMeeting } from '@/store/meeting';
+import { useSettings } from '@/store/settings';
 import { contentSpring } from '@/lib/motion';
 import { AIMascotAvatar } from '@/components/ui/AIMascotAvatar';
 import { MoreDotsIcon, FileUploadIcon, RecordMeetingIcon } from '@/components/ui/MeetingIcons';
@@ -128,6 +129,7 @@ function MaximizeIcon({ isWide, size = 18 }: { isWide: boolean; size?: number })
 /* ─── Main Component ─────────────────────────────────────────────────────────── */
 export function AIWidget() {
   const { apiKey, modelLabel, messages, isGenerating, error, setApiKey, setWide, isWide, clearMessages, sendMessage } = useAI();
+  const isLight = useSettings((s) => s.theme === 'light');
   const { setWide: setIslandWide } = useUI();
   const {
     isRecording,
@@ -571,13 +573,13 @@ export function AIWidget() {
                   maxWidth: bubbleMaxWidth,
                   padding: hasImage ? 0 : '8px 12px',
                   borderRadius: isUser ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
-                  background: isUser ? 'var(--system-blue)' : 'rgba(255,255,255,0.10)',
-                  border: isUser ? 'none' : '1px solid rgba(255,255,255,0.09)',
-                  color: '#fff',
+                  background: isUser ? 'var(--system-blue)' : 'var(--fill)',
+                  border: isUser ? 'none' : '1px solid var(--separator)',
+                  color: isUser ? '#fff' : 'var(--label)',
                   fontSize: 13,
                   lineHeight: 1.45,
                   wordBreak: 'break-word',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.25)',
+                  boxShadow: isLight ? 'none' : '0 2px 8px rgba(0, 0, 0, 0.25)',
                   overflow: 'hidden',
                   userSelect: 'text',
                   WebkitUserSelect: 'text',
@@ -1165,8 +1167,8 @@ export function AIWidget() {
               display: 'flex',
               alignItems: 'center',
               gap: 6,
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.09)',
+              background: isLight ? '#ffffff' : 'rgba(255,255,255,0.06)',
+              border: '1px solid var(--separator)',
               borderRadius: 16,
               padding: '4px 6px 4px 8px',
             }}

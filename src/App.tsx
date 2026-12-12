@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { Island } from './components/island/Island';
 import { DesktopShell } from './components/desktop/DesktopShell';
+import { SettingsModal } from './components/settings/SettingsModal';
 import { useTimer } from './store/timer';
 import { useUI } from './store/ui';
 import { useMusic } from './store/music';
 import { useData } from './store/data';
+import { useSettings } from './store/settings';
 
 export default function App() {
   const isElectron = Boolean(
@@ -14,6 +16,16 @@ export default function App() {
 
   const { setOpen } = useUI();
   const autoHide = useData((s) => s.autoHide);
+  const theme = useSettings((s) => s.theme);
+  const subtleBorder = useSettings((s) => s.subtleBorder);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.subtleBorder = String(subtleBorder);
+  }, [subtleBorder]);
 
   // satu ticker global supaya timer tetap jalan walau island tertutup
   useEffect(() => {
@@ -78,6 +90,7 @@ export default function App() {
     return (
       <div className="desktop-overlay">
         <Island />
+        <SettingsModal />
       </div>
     );
   }
@@ -85,6 +98,7 @@ export default function App() {
   return (
     <DesktopShell>
       <Island />
+      <SettingsModal />
     </DesktopShell>
   );
 }

@@ -9,6 +9,7 @@ import { timerTotal, useTimer } from '@/store/timer';
 import { useMeeting } from '@/store/meeting';
 import { useData } from '@/store/data';
 import { useUI } from '@/store/ui';
+import { useSettings } from '@/store/settings';
 import { getUpcomingDeadline, type DeadlineAlert } from '@/lib/deadline';
 import { contentSpring } from '@/lib/motion';
 import { RecordMeetingIcon } from '@/components/ui/MeetingIcons';
@@ -27,6 +28,7 @@ export function IdlePill({ isLeftDock = false }: IdlePillProps) {
   const { playing, tracks, index } = useMusic();
   const activities = useData((s) => s.activities);
   const { goTo, setOpen, setBubbleVisible } = useUI();
+  const isLight = useSettings((s) => s.theme === 'light');
 
   // Polling deadline setiap 10 detik agar realtime
   const [deadlineAlert, setDeadlineAlert] = useState<DeadlineAlert | null>(() =>
@@ -429,7 +431,7 @@ export function IdlePill({ isLeftDock = false }: IdlePillProps) {
             overflow: 'hidden',
             display: 'grid',
             placeItems: 'center',
-            backgroundColor: '#1b1b1b',
+            backgroundColor: isLight ? '#ffffff' : '#1b1b1b',
             userSelect: 'none',
             WebkitUserSelect: 'none',
             pointerEvents: 'none',
@@ -449,7 +451,7 @@ export function IdlePill({ isLeftDock = false }: IdlePillProps) {
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 filter: 'blur(16px)',
-                opacity: 0.9,
+                opacity: isLight ? 0.72 : 0.9,
                 pointerEvents: 'none',
                 userSelect: 'none',
                 zIndex: 1,
@@ -466,10 +468,12 @@ export function IdlePill({ isLeftDock = false }: IdlePillProps) {
               height: 60,
               borderRadius: 22,
               overflow: 'hidden',
-              backgroundColor: '#383838',
+              backgroundColor: isLight ? '#e5e5ea' : '#383838',
               display: 'grid',
               placeItems: 'center',
-              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12)',
+              boxShadow: isLight
+                ? '0 4px 12px rgba(0, 0, 0, 0.14)'
+                : '0 4px 16px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12)',
               userSelect: 'none',
               WebkitUserSelect: 'none',
               pointerEvents: 'none',
@@ -513,7 +517,7 @@ export function IdlePill({ isLeftDock = false }: IdlePillProps) {
               filter: 'drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75))',
             }}
           >
-            <EqBars active size={24} />
+            <EqBars active size={24} color="#ffffff" />
           </div>
         </div>
       ) : (

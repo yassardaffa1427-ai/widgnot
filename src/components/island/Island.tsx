@@ -7,6 +7,7 @@ import { useData } from '@/store/data';
 import { useTimer } from '@/store/timer';
 import { useMeeting } from '@/store/meeting';
 import { useMusic } from '@/store/music';
+import { useSettings } from '@/store/settings';
 import { useViewport } from '@/lib/hooks';
 import { contentSpring, instant, islandSpring, snapSpring } from '@/lib/motion';
 import { Navbar } from './Navbar';
@@ -64,6 +65,10 @@ export function Island() {
   const { open, page, dir, wide, addingAct, timerMinimized, dropCompact, bubbleVisible, setOpen, goTo } = useUI();
   const { hasActiveMedia, playing: isMusicPlaying, gradient: musicGradient } = useMusic();
   const autoHide = useData((s) => s.autoHide);
+  const settingsOpen = useSettings((s) => s.settingsOpen);
+  const dropdownOpen = useSettings((s) => s.dropdownOpen);
+  const syncMusicColor = useSettings((s) => s.syncMusicColor);
+  const musicBrightness = useSettings((s) => s.musicBrightness);
   const reduce = useReducedMotion();
   const vp = useViewport();
   const controls = useDragControls();
@@ -153,6 +158,20 @@ const H_AI_WIDE = Math.round(410 * 1.45); // tinggi maximize AI (+45% = 595px)
   // Sync bounding box ke desktop overlay Tauri/Electron untuk hit-testing presisi
   useEffect(() => {
     const reportBounds = () => {
+      if (settingsOpen || dropdownOpen) {
+        window.electronAPI?.updateWidgetBounds?.({
+          x: 0,
+          y: 0,
+          w: vp.w,
+          h: vp.h,
+          open: true,
+          dragging: true,
+          has_bubble: false,
+          is_left_dock: false,
+        });
+        window.electronAPI?.setInteractive?.(true);
+        return;
+      }
       window.electronAPI?.updateWidgetBounds?.({
         x: x.get(),
         y: y.get(),
@@ -171,12 +190,12 @@ const H_AI_WIDE = Math.round(410 * 1.45); // tinggi maximize AI (+45% = 595px)
       unsubX();
       unsubY();
     };
-  }, [w, h, open, dragging, bubbleVisible, idleDock, vp.w, x, y]);
+  }, [w, h, open, dragging, bubbleVisible, idleDock, vp.w, vp.h, x, y, settingsOpen, dropdownOpen]);
 
   // Esc = tutup, Alt+W = shortcut cadangan
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) setOpen(false);
+      if (e.key === 'Escape' && open && !useSettings.getState().settingsOpen) setOpen(false);
       if (e.altKey && e.key.toLowerCase() === 'w') {
         setOpen(!open);
       }
@@ -210,7 +229,7 @@ const H_AI_WIDE = Math.round(410 * 1.45); // tinggi maximize AI (+45% = 595px)
     animate(x, finalX, s);
     animate(y, clamp(y.get(), MARGIN, maxY), s);
     setIdleDock(finalX < vp.w / 2 ? 'left' : 'right');
-    if (!hover) {
+    if (!hover && !settingsOpen && !dropdownOpen) {
       window.electronAPI?.setInteractive(false);
     }
   };
@@ -244,7 +263,8 @@ const H_AI_WIDE = Math.round(410 * 1.45); // tinggi maximize AI (+45% = 595px)
         onPointerLeave={() => {
           setHover(false);
           // Saat mouse meninggalkan panel island, bebaskan klik ke monitor/aplikasi lain di belakangnya
-          if (!dragging) {
+          // Jangan pernah matikan interactivity saat Settings modal atau Dropdown terbuka!
+          if (!dragging && !settingsOpen && !dropdownOpen) {
             window.electronAPI?.setInteractive(false);
           }
         }}
@@ -281,11 +301,11 @@ const H_AI_WIDE = Math.round(410 * 1.45); // tinggi maximize AI (+45% = 595px)
                   <>
                     {/* Background Bottom Dynamic Music Glow Gradient (Figma 5:2927) */}
                     <AnimatePresence>
-                      {page === 'music' && hasActiveMedia && (
+                      {page === 'music' && hasActiveMedia && syncMusicColor && (
                         <motion.div
                           key="music-glow-gradient"
                           initial={{ opacity: 0 }}
-                          animate={{ opacity: isMusicPlaying ? 1 : 0.6 }}
+                          animate={{ opacity: (isMusicPlaying ? 1 : 0.6) * Math.min(1, musicBrightness / 100) }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.5, ease: 'easeInOut' }}
                           style={{

@@ -22,6 +22,7 @@ interface DataState {
   addActivity: (a: Omit<Activity, 'id' | 'done'>) => void;
   toggleActivity: (id: string) => void;
   removeActivity: (id: string) => void;
+  clearActivities: () => void;
   setAutoHide: (v: boolean) => void;
 }
 
@@ -45,6 +46,7 @@ export const useData = create<DataState>()(
       toggleActivity: (id) =>
         set((s) => ({ activities: s.activities.map((a) => (a.id === id ? { ...a, done: !a.done } : a)) })),
       removeActivity: (id) => set((s) => ({ activities: s.activities.filter((a) => a.id !== id) })),
+      clearActivities: () => set({ activities: [] }),
       setAutoHide: (autoHide) => set({ autoHide }),
     }),
     {

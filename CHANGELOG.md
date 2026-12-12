@@ -1,5 +1,26 @@
 # Changelog
 
+## [v2.5.0] — 2026-12-13
+
+### ✨ Fitur Baru
+- **Jendela Settings bergaya macOS (`SettingsModal.tsx`):**
+  - 9 kategori lengkap (*General*, *Pages*, *Appearance*, *Music Player*, *Timer*, *AI Chat Assistant*, *Calendar*, *Shelf*, *About*) dilengkapi pencarian real-time di sidebar, navigasi *Back/Forward*, logo Widgnot di halaman *About*, serta dukungan tombol `Esc`.
+  - Pengaturan *Appearance* mendukung tema **Dark** & **Light** secara langsung (*Classic*), toggle *Subtle Notch Border*, serta preview *Glass Effect (Soon Update)*.
+  - Pengaturan *Timer* untuk mengelola preset aktivitas (**Focus time** & **Break time**) dengan ikon duotone baru, stepper `±1 min`, tombol hapus merah, serta form *Quick Add Custom Activity*.
+- **Dukungan Penuh Light Mode di Seluruh Widget & Status Idle/Minimize:**
+  - Seluruh token warna, stroke, teks, dan ikon diadaptasi sesuai desain Figma Light Mode (`Navbar`, `BatteryRing`, `EqBars`, `Music`, `Bluetooth`, `AI Chat Assistant`, `Note`, `Calendar`, `Timer`, `Todo`, `Drag Once`, `IdlePill`, `TimerMinimize`, dan `TimerSquirclePill`).
+- **Indikator Pager Hover-to-Icons (`Pager.tsx`):**
+  - Saat kursor diarahkan ke titik-titik paginasi di bagian bawah notch, indikator otomatis berubah mulus menjadi deretan ikon widget + tombol **Settings** di posisi paling kanan.
+  - Navigasi panah kiri/kanan kini menghormati halaman yang disembunyikan dari *Settings > Pages*.
+- **Struktur Baru Widget Timer dengan Dropdown Preset (`TimerWidget.tsx`):**
+  - Menambahkan dropdown preset di samping tombol *Start/Pause* yang langsung memuat seluruh daftar aktivitas dari *Settings > Timer* lengkap dengan ikon *Focus time* / *Break time*.
+
+### 🛠 Masalah yang Diselesaikan (*Solved*)
+- **Window Settings dan Dropdown Timer tidak bisa diklik di aplikasi Tauri terinstal (terutama setelah mengganti tema ke Light Mode):**
+  - Mengaktifkan `pointer-events: auto` pada `.settings-backdrop`, `.settings-win`, dan `.timer-dd__menu` di dalam `.desktop-overlay`, serta menjaga mode interaktif penuh pada `Island.tsx` selama Settings atau dropdown sedang terbuka agar tidak kalah oleh *hit-testing click-through* Rust.
+- **Ikon & teks putih tidak terbaca saat Light Mode:**
+  - Mengubah ikon `Stopwatch`, `PenSquare`, `Circle`, `Bolt`, teks editor `Note`, bubble asisten `AI`, serta tampilan *idle/minimize* Timer agar otomatis kontras di Light Mode.
+
 ## [v2.4-beta] — 2026-12-03
 
 ### ✨ Fitur Baru

@@ -37,7 +37,9 @@ html.is-electron #root {
 .desktop-overlay .dock,
 .desktop-overlay .island,
 .desktop-overlay .pill,
-.desktop-overlay .panel {
+.desktop-overlay .panel,
+.desktop-overlay .settings-backdrop,
+.desktop-overlay .settings-win {
   pointer-events: auto;
 }
 

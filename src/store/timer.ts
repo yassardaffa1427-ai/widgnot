@@ -6,6 +6,7 @@ const STEP = 5 * 60;
 
 interface TimerState {
   mode: TimerMode;
+  activePresetId: string | null;
   focusSec: number;
   breakSec: number;
   running: boolean;
@@ -15,6 +16,7 @@ interface TimerState {
   reset: () => void;
   adjust: (delta: 1 | -1) => void;
   setMode: (m: TimerMode) => void;
+  applyPreset: (preset: { id: string; minutes: number; mode: TimerMode }) => void;
   tick: () => void;
 }
 
@@ -24,6 +26,7 @@ export const useTimer = create<TimerState>()(
   persist(
     (set, get) => ({
       mode: 'focus',
+      activePresetId: 'deep-work',
       focusSec: 25 * 60,
       breakSec: 5 * 60,
       running: false,
@@ -44,6 +47,17 @@ export const useTimer = create<TimerState>()(
       },
       setMode: (mode) =>
         set((s) => ({ mode, running: false, endsAt: null, remaining: mode === 'focus' ? s.focusSec : s.breakSec })),
+      applyPreset: (preset) => {
+        const sec = Math.max(60, Math.min(180 * 60, preset.minutes * 60));
+        set({
+          mode: preset.mode,
+          activePresetId: preset.id,
+          running: false,
+          endsAt: null,
+          remaining: sec,
+          ...(preset.mode === 'focus' ? { focusSec: sec } : { breakSec: sec }),
+        });
+      },
       tick: () => {
         const s = get();
         if (!s.running || !s.endsAt) return;

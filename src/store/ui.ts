@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { useSettings } from '@/store/settings';
 
 export type PageId = 'music' | 'bluetooth' | 'ai' | 'note' | 'calendar' | 'timer' | 'todo' | 'drop';
 /** Urutan halaman = urutan page-dot di Figma (8 halaman dengan AI) */
@@ -48,8 +49,12 @@ export const useUI = create<UIState>()(
           timerMinimized: open ? get().timerMinimized : false,
         }),
       go: (d) => {
-        const i = PAGE_ORDER.indexOf(get().page);
-        const next = PAGE_ORDER[(i + d + PAGE_ORDER.length) % PAGE_ORDER.length];
+        const hidden = useSettings.getState().hiddenPages;
+        const visible = PAGE_ORDER.filter((p) => !hidden.includes(p));
+        const list = visible.length > 0 ? visible : PAGE_ORDER;
+        const cur = list.indexOf(get().page);
+        const idx = cur === -1 ? 0 : cur;
+        const next = list[(idx + d + list.length) % list.length];
         set({ page: next, dir: d, wide: false, addingAct: false, timerMinimized: false });
       },
       goTo: (p) => {

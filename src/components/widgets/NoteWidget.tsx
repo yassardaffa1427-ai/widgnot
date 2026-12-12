@@ -96,7 +96,7 @@ export function NoteWidget() {
               onChange={(e) => updateNote(active.id, e.target.value)}
               style={{
                 height: wide ? 280 : 180,
-                color: 'rgba(255, 255, 255, 0.88)',
+                color: 'var(--label)',
                 lineHeight: 1.6,
               }}
             />
@@ -166,7 +166,7 @@ export function NoteWidget() {
             </div>
 
             {notes.length === 0 ? (
-              <p className="empty" style={{ minHeight: 64, color: 'rgba(255, 255, 255, 0.5)' }}>
+              <p className="empty" style={{ minHeight: 64, color: 'var(--secondary-label)' }}>
                 Belum ada catatan. Klik <b>add note</b> untuk membuat catatan baru.
               </p>
             ) : (

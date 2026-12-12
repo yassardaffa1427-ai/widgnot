@@ -45,7 +45,7 @@ export const ArrowCircle = ({ size = 24, dir = 'right', ...p }: P & { dir?: 'lef
   </svg>
 );
 export const PenSquare = ({ size = 16, ...p }: P) => (
-  <svg {...base(size, p)}><path d="M12 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-6" stroke="#fff" strokeWidth="2" strokeLinecap="round" /><path d="M18.5 3.5a2.1 2.1 0 013 3L12 16l-4 1 1-4 9.5-9.5z" stroke="#fff" strokeWidth="2" strokeLinejoin="round" /></svg>
+  <svg {...base(size, p)}><path d="M12 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><path d="M18.5 3.5a2.1 2.1 0 013 3L12 16l-4 1 1-4 9.5-9.5z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
 );
 export const Trash = ({ size = 20, ...p }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...p}>
@@ -66,7 +66,7 @@ export const Minimize = ({ size = 20, ...p }: P) => (
   </svg>
 );
 export const Stopwatch = ({ size = 50, ...p }: P) => (
-  <svg {...base(size, p)}><circle cx="12" cy="13.5" r="7" stroke="#fff" strokeWidth="1.5" /><path d="M12 10v4l2 1.5M9.5 3h5M12 3v3.5M18.5 6.5l1-1" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" /></svg>
+  <svg {...base(size, p)}><circle cx="12" cy="13.5" r="7" stroke="currentColor" strokeWidth="1.5" /><path d="M12 10v4l2 1.5M9.5 3h5M12 3v3.5M18.5 6.5l1-1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
 );
 export const MinusSquare = ({ size = 24, ...p }: P) => (
   <svg {...base(size, p)}><rect x="3" y="3" width="18" height="18" rx="4" fill="#3d3d3d" /><path d="M8 12h8" stroke="#fff" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -88,7 +88,7 @@ export const Pause = ({ size = 16, ...p }: P) => (<svg {...base(size, p)}><rect 
 export const Skip = ({ size = 26, dir = 'next', ...p }: P & { dir?: 'next' | 'prev' }) => (
   <svg {...base(size, p)} style={{ transform: dir === 'prev' ? 'scaleX(-1)' : undefined }}><path d="M5 5l10 7-10 7V5zM18 5v14" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
-export const Bolt = ({ size = 15, color = '#ffffff', ...p }: P & { color?: string }) => (
+export const Bolt = ({ size = 15, color = 'currentColor', ...p }: P & { color?: string }) => (
   <svg
     width={size}
     height={size}
@@ -109,7 +109,7 @@ export const CheckCircle = ({ size = 20, ...p }: P) => (
     <path d="M6 10L8.78453 12.7845C9.15906 13.1591 9.78025 13.1076 10.0881 12.6766L14.1429 7" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-export const Circle = ({ size = 20, ...p }: P) => (<svg {...base(size, p)}><circle cx="12" cy="12" r="10.3" stroke="#fff" strokeWidth="1.5" /></svg>);
+export const Circle = ({ size = 20, ...p }: P) => (<svg {...base(size, p)}><circle cx="12" cy="12" r="10.3" stroke="currentColor" strokeWidth="1.5" /></svg>);
 export const Chevron = ({ size = 18, dir = 'down', ...p }: P & { dir?: 'up' | 'down' | 'left' | 'right' }) => {
   const rot = { up: 180, down: 0, left: 90, right: -90 }[dir];
   return (<svg {...base(size, p)} style={{ transform: `rotate(${rot}deg)`, transition: 'transform .3s' }}><path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>);
@@ -264,6 +264,28 @@ export const MusicNoteBold = ({ size = 24, ...p }: P) => (
       d="M19.5 3.25a1.5 1.5 0 0 0-1.87-.17l-8.5 2.5A1.5 1.5 0 0 0 8 7.02v8.28a3.25 3.25 0 1 0 2 3v-7.72l7.5-2.2v4.92a3.25 3.25 0 1 0 2 3V4.5a1.5 1.5 0 0 0 0-1.25Z"
       fill="currentColor"
     />
+  </svg>
+);
+
+export const FocusGlove = ({ size = 24, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <g opacity="0.5">
+      <path d="M13.2949 18.25C13.7091 18.25 14.0449 18.5858 14.0449 19C14.0449 19.4142 13.7091 19.75 13.2949 19.75H10.2949C9.8807 19.75 9.54492 19.4142 9.54492 19C9.54492 18.5858 9.8807 18.25 10.2949 18.25H13.2949Z" fill="currentColor" />
+      <path d="M12.5948 2.5C17.1946 2.50017 19.9942 5.30014 19.9942 10C19.9942 13.3 18.5942 15.5 16.9942 16.5H6.59481L5.19442 14.5C3.69442 12.4 3.59422 10.1996 4.99422 9.09961C5.17185 8.95158 5.36071 8.83261 5.55672 8.74023L5.56454 8.73633C5.59424 4.60003 8.29481 2.5 12.5948 2.5Z" fill="currentColor" />
+    </g>
+    <path d="M16.9961 19.5C16.9961 20.7999 16.0958 21.4999 14.7959 21.5H8.7959C7.4959 21.5 6.5957 20.8 6.5957 19.5V16.5H16.9961V19.5ZM10.2949 18.25C9.88073 18.25 9.54495 18.5858 9.54492 19C9.54492 19.4142 9.88071 19.75 10.2949 19.75H13.2949C13.7091 19.75 14.0449 19.4142 14.0449 19C14.0449 18.5858 13.7091 18.25 13.2949 18.25H10.2949Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor" />
+    <path d="M5.60938 7.91594C6.90685 7.48619 8.32069 7.91402 9.33203 8.87395L9.54785 9.0927L9.55469 9.10149L10.3555 10.0018C11.4535 11.2375 11.2007 13.1906 9.78027 14.0429C9.42513 14.2557 8.96403 14.1411 8.75098 13.786C8.53806 13.4309 8.65385 12.9699 9.00879 12.7567C9.58807 12.409 9.73595 11.5623 9.23438 10.9979L8.43359 10.0985C7.67064 9.27287 6.64458 9.05729 5.87695 9.41887L4.97168 9.84466C4.76748 9.94067 4.5432 9.93371 4.35156 9.84954C4.51064 9.56459 4.72446 9.31143 4.99414 9.09954C5.17176 8.95152 5.36064 8.83253 5.55664 8.74016L5.56445 8.73626C5.56649 8.45326 5.58268 8.17986 5.60938 7.91594Z" fill="currentColor" />
+  </svg>
+);
+
+export const BreakTeaCup = ({ size = 24, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M2.2509 11.8809C2.2404 12.057 2.26536 12.2706 2.3153 12.6978L2.71598 16.1258C2.89681 17.6729 3.72352 19.0714 4.99182 19.9757C5.9263 20.6419 7.04537 21 8.19303 21H11.8069C12.9546 21 14.0736 20.6419 15.0081 19.9757C15.8116 19.4028 16.4378 18.6317 16.8349 17.75H19C21.0711 17.75 22.75 16.0711 22.75 14C22.75 11.9289 21.0711 10.25 19 10.25H16.7212C16.5325 10.1455 16.3244 10.0703 16.1027 10.0309C15.929 10 15.7139 10 15.2838 10H4.71612C4.286 10 4.07094 10 3.89725 10.0309C2.98677 10.1928 2.30599 10.9577 2.2509 11.8809ZM17.7369 11.75C17.7424 11.7932 17.7464 11.8369 17.749 11.8809C17.7595 12.057 17.7346 12.2706 17.6847 12.6977L17.284 16.1258C17.2791 16.1673 17.2738 16.2087 17.268 16.25H19C20.2426 16.25 21.25 15.2426 21.25 14C21.25 12.7574 20.2426 11.75 19 11.75H17.7369Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor" />
+    <g opacity="0.5">
+      <path d="M10.5305 1.46967C10.8234 1.76256 10.8234 2.23744 10.5305 2.53033C10.2711 2.78972 10.2711 3.21028 10.5305 3.46967C11.3756 4.31485 11.3756 5.68515 10.5305 6.53033C10.2376 6.82322 9.76271 6.82322 9.46982 6.53033C9.17693 6.23744 9.17693 5.76256 9.46982 5.46967C9.72921 5.21028 9.72921 4.78972 9.46982 4.53033C8.62464 3.68515 8.62464 2.31485 9.46982 1.46967C9.76271 1.17678 10.2376 1.17678 10.5305 1.46967Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor" />
+      <path d="M6.03052 2.96967C6.32341 3.26256 6.32341 3.73744 6.03052 4.03033L5.9144 4.14645C5.67115 4.3897 5.64379 4.77479 5.85019 5.05C6.50448 5.92239 6.41772 7.14313 5.64664 7.91421L5.53052 8.03033C5.23763 8.32322 4.76275 8.32322 4.46986 8.03033C4.17697 7.73744 4.17697 7.26256 4.46986 6.96967L4.58598 6.85355C4.82923 6.6103 4.85659 6.22521 4.65019 5.95C3.9959 5.07761 4.08266 3.85687 4.85374 3.08579L4.96986 2.96967C5.26275 2.67678 5.73763 2.67678 6.03052 2.96967Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor" />
+      <path d="M15.5305 2.96967C15.8234 3.26256 15.8234 3.73744 15.5305 4.03033L15.4144 4.14645C15.1712 4.3897 15.1438 4.77479 15.3502 5.05C16.0045 5.92239 15.9177 7.14313 15.1466 7.91421L15.0305 8.03033C14.7376 8.32322 14.2628 8.32322 13.9699 8.03033C13.677 7.73744 13.677 7.26256 13.9699 6.96967L14.086 6.85355C14.3292 6.6103 14.3566 6.22521 14.1502 5.95C13.4959 5.07761 13.5827 3.85687 14.3537 3.08579L14.4699 2.96967C14.7628 2.67678 15.2376 2.67678 15.5305 2.96967Z" fillRule="evenodd" clipRule="evenodd" fill="currentColor" />
+    </g>
   </svg>
 );
 

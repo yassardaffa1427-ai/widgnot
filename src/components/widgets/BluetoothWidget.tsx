@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { useMusic } from '@/store/music';
+import { useSettings } from '@/store/settings';
 import { AirPods } from '../ui/Icons';
 import { contentSpring } from '@/lib/motion';
 
@@ -10,6 +11,7 @@ import { contentSpring } from '@/lib/motion';
  */
 export function BluetoothWidget() {
   const m = useMusic();
+  const isLight = useSettings((s) => s.theme === 'light');
 
   const isConnected = m.btConnected;
   const deviceName = isConnected ? (m.btName || 'AirPods Pro') : '[your name bluetooth]';
@@ -91,7 +93,7 @@ export function BluetoothWidget() {
               cy={42}
               r={r}
               fill="none"
-              stroke="rgba(255, 255, 255, 0.08)"
+              stroke={isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)'}
               strokeWidth={strokeWidth}
             />
 
@@ -113,7 +115,7 @@ export function BluetoothWidget() {
             )}
           </svg>
 
-          {/* Inner Disc with AirPods Icon */}
+          {/* Inner Disc with AirPods Icon (Figma 281:9392 Light / 102:2173 Dark) */}
           <div
             style={{
               position: 'relative',
@@ -121,13 +123,20 @@ export function BluetoothWidget() {
               width: 66,
               height: 66,
               borderRadius: '50%',
-              backgroundColor: '#161618',
+              backgroundColor: isLight ? '#ffffff' : '#161618',
               display: 'grid',
               placeItems: 'center',
-              boxShadow: 'inset 0 0 10px rgba(0, 0, 0, 0.5)',
+              boxShadow: isLight ? 'none' : 'inset 0 0 10px rgba(0, 0, 0, 0.5)',
             }}
           >
-            <AirPods size={32} style={{ color: isConnected ? '#ffffff' : 'rgba(255, 255, 255, 0.35)' }} />
+            <AirPods
+              size={32}
+              style={{
+                color: isLight
+                  ? (isConnected ? '#007aff' : 'rgba(38, 38, 38, 0.35)')
+                  : (isConnected ? '#ffffff' : 'rgba(255, 255, 255, 0.35)'),
+              }}
+            />
           </div>
         </motion.button>
 

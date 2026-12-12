@@ -1,7 +1,10 @@
 import { motion } from 'motion/react';
+import { useSettings } from '@/store/settings';
 
 /** Tiga bar equalizer (ikon "music on" di Figma). Beranimasi saat `active`. */
-export function EqBars({ active, size = 29, bordered = false }: { active: boolean; size?: number; bordered?: boolean }) {
+export function EqBars({ active, size = 29, bordered = false, color }: { active: boolean; size?: number; bordered?: boolean; color?: string }) {
+  const isLight = useSettings((s) => s.theme === 'light');
+  const barBg = color ?? (isLight ? '#007aff' : '#fff');
   const bars = [{ h: 8, d: 0 }, { h: 13, d: 0.15 }, { h: 7, d: 0.3 }];
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4, width: size, height: size }} aria-hidden>
@@ -11,7 +14,7 @@ export function EqBars({ active, size = 29, bordered = false }: { active: boolea
           style={{
             width: 5,
             borderRadius: 20,
-            background: '#fff',
+            background: barBg,
             display: 'block',
             height: b.h,
             opacity: active ? 1 : 0.55,
